@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apna Bazar Apna Karobar</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;padding-bottom:68px}
+header{background:linear-gradient(100deg,#ff5a00,#e65c00 35%,#0a7a42);color:#fff;padding:22px 14px 16px}
+.top{display:flex;align-items:center;gap:12px}.cartlogo{font-size:58px}
+.logo{flex:1;text-align:center;line-height:1}.logo b{font-size:40px;font-style:italic}
+.logo span{display:block;font-size:32px;font-style:italic;font-weight:900;color:#ffd166}
+.logo small{font-size:20px;font-weight:bold;display:block;margin-top:6px}
+.icons{font-size:26px}.search{display:flex;background:#fff;border-radius:12px;padding:4px;margin-top:16px}
+.search input{flex:1;border:0;outline:0;padding:12px}.search button{background:#ff5a00;color:#fff;border:0;border-radius:9px;padding:0 20px;font-weight:bold}
+.deliver{display:flex;justify-content:space-between;font-size:12px;margin-top:10px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:13px 8px;text-align:center;font-size:11px}
+.cats div div{width:48px;height:48px;border-radius:50%;font-size:24px;line-height:48px;margin:auto}
+.head{display:flex;justify-content:space-between;padding:16px 12px 9px}
+.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px}
+.card{border:1px solid #eee;border-radius:10px;overflow:hidden}
+.card img{width:100%;height:130px;object-fit:cover}.grid3 img{height:110px;object-fit:contain}
+.info{padding:7px;font-size:11px}.price{color:#ff5a00;font-weight:bold;font-size:14px}
+.free{background:#e6f7ec;color:#0a7a42;padding:2px 5px;border-radius:4px;font-size:10px}
+.addcart{width:100%;margin-top:6px;padding:7px;border:0;border-radius:6px;background:#ff5a00;color:#fff;font-weight:bold}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 10px;border:1px solid #bfe8cc;border-radius:12px;padding:10px 4px;font-size:10px;text-align:center}
+.wa{margin:12px 10px;background:#0aa64a;color:#fff;border-radius:12px;padding:14px;font-size:19px;font-weight:bold;display:flex;justify-content:space-between}
+.wa small{display:block;font-size:12px;font-weight:normal}
+.box{margin:12px;border:1px solid #eee;border-radius:12px;padding:14px}
+.box input{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+.btn{width:100%;padding:12px;border:0;border-radius:8px;background:#25D366;color:#fff;font-weight:bold;margin-top:7px}
+.orange{background:#ff5a00}.red{background:red}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px;font-size:11px;text-align:center;z-index:9}
+.bottom div{cursor:pointer;flex:1}.active{color:#ff5a00;font-weight:bold}
+.hide{display:none!important}.page{display:none}.show{display:block}
+.catrow{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid #eee;font-weight:bold}
+.catrow div{width:48px;height:48px;border-radius:50%;font-size:24px;line-height:48px;text-align:center}
+.cartitem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.cartitem img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+.cartitem button{width:32px;height:32px;border:0;border-radius:6px;background:#eee;font-weight:bold}
+.detail{position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding-bottom:30px}
+.detail>img{width:100%;max-height:52vh;object-fit:contain;background:#fafafa}
+.thumbs{display:flex;gap:8px;padding:10px;justify-content:center}
+.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:8px;border:3px solid #eee;cursor:pointer}
+.thumbs img.on{border-color:#ff5a00}
+.dbody{padding:6px 16px 16px}.dprice{color:#ff5a00;font-size:26px;font-weight:bold}
+.back{position:sticky;top:0;background:#fff;padding:13px;font-weight:bold;font-size:17px;border-bottom:1px solid #eee;cursor:pointer}
+@media(max-width:600px){.logo b{font-size:34px}.logo span{font-size:27px}.cartlogo{font-size:46px}.card img{height:115px}}
+</style></head><body>
+<header><div class="top"><div class="cartlogo">🛒</div>
+<div class="logo"><b id="shop1">Apna Bazar</b><span id="shop2">Apna Karobar</span><small id="shopUrdu">اپنا بازار اپنا کاروبار</small></div>
+<div class="icons">🔔 <span onclick="openPage('cartPage',2)">🛒</span></div></div>
+<div class="search"><input id="q" placeholder="🔍 Search products..." onkeyup="searchP()"><button>Search</button></div>
+<div class="deliver"><span>📍 Deliver to <b id="cities">Karachi, Lahore, Islamabad</b></span><span>💬 Shop on WhatsApp</span></div>
+<p id="announce" style="text-align:center;margin:8px 0 0"></p></header>
+<div class="page show" id="homePage">
+<div class="cats" id="cats"></div>
+<div class="head"><b id="prodTitle">Products</b><a onclick="filterCat('All')">View All ›</a></div>
+<div class="grid4" id="products"><p style="padding:10px">Product load ho rahe hain...</p></div>
+<div id="trustBox" class="trust"><div>🚚<br><b>Fast Delivery</b></div><div>🛡️<br><b>100% Original</b></div><div>💵<br><b>Cash on Delivery</b></div><div>🎧<br><b>WhatsApp Support</b></div></div>
+<div id="popularBox"><div class="head"><b>Popular Products</b></div><div class="grid3" id="popular"></div></div>
+<div class="box" id="paymentBox"><h3>💳 Payment Method</h3><div id="payment"></div></div>
+<div class="wa" id="waBox" onclick="order('General Order',0,'')"><span>💬 Order on WhatsApp<small>Fast & Easy Ordering</small></span><span>›</span></div>
+<div class="box" id="sellerBox"><h3>Seller Request</h3>
+<input id="sname" placeholder="Seller Naam"><input id="sproduct" placeholder="Product"><input id="sprice" placeholder="Price"><input id="sphone" placeholder="WhatsApp Number">
+<button class="btn" onclick="seller()">WhatsApp Par Request Bhejo</button></div></div>
+<div class="page" id="catPage"><div class="head"><b>▦ Saari Categories</b></div><div id="catList"></div></div>
+<div class="page" id="cartPage"><div class="box"><h3>🛒 Mera Cart</h3><div id="cartList"></div><h3 id="cartTotal"></h3>
+<button class="btn" onclick="cartOrder()">💬 WhatsApp Par Order Karo</button>
+<button class="btn red" onclick="clearCart()">Cart Khali Karo</button></div></div>
+<div class="page" id="accountPage"><div class="box"><h3>👤 My Account</h3>
+<input id="cname" placeholder="Naam"><input id="cphone" placeholder="Mobile Number"><input id="caddress" placeholder="Address - City">
+<button class="btn orange" onclick="saveAccount()">💾 Save Karo</button>
+<button class="btn" onclick="openPage('cartPage',2)">🛒 Mera Cart Dekho</button></div></div>
+<div class="detail hide" id="detailPage">
+<div class="back" onclick="closeDetail()">← Wapis</div>
+<img id="dImg">
+<div class="thumbs" id="dThumbs"></div>
+<div class="dbody">
+<h2 id="dName" style="margin:4px 0"></h2>
+<div class="dprice" id="dPrice"></div>
+<p><span class="free" id="dDelivery"></span> <span class="free" id="dCat"></span></p>
+<p id="dDesc" style="line-height:1.6;color:#333"></p>
+<p>💵 Cash on Delivery &nbsp; 🚚 Fast Delivery</p>
+<button class="btn orange" id="dCart">🛒 Cart Me Dalo</button>
+<button class="btn" id="dOrder">💬 WhatsApp Par Order Karo</button>
+</div></div>
+<div class="bottom">
+<div class="active" onclick="openPage('homePage',0)">🏠<br>Home</div>
+<div onclick="openPage('catPage',1)">▦<br>Categories</div>
+<div onclick="openPage('cartPage',2)">🛒<br>Cart <b id="cartCount"></b></div>
+<div onclick="openPage('accountPage',3)">👤<br>My Account</div></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbz6ZPIfkfhaUyXTpkuJUTgULPfp8iL8BS0Yrkdw0qiF0L1i0inz_tos2aSwyV2PvuAO/exec";
+const $=id=>document.getElementById(id);
+let settings={},WA="923407004252",products=[],popular=[];
+let categories=[{name:"Fashion",icon:"👜",color:"#ffe5d0"},{name:"Men's Wear",icon:"👕",color:"#dbeafe"},{name:"Women's Wear",icon:"👗",color:"#ffe0ec"},{name:"Mobiles",icon:"📱",color:"#dbeafe"},{name:"Electronics",icon:"🎧",color:"#eadcff"},{name:"Home",icon:"🏠",color:"#dcf5e3"},{name:"Beauty",icon:"💄",color:"#ffe0e0"},{name:"Kids",icon:"🍼",color:"#d9f3f3"}];
+let cart=JSON.parse(localStorage.getItem("cart")||"[]"),account=JSON.parse(localStorage.getItem("account")||"{}");
+$("cname").value=account.name||"";$("cphone").value=account.phone||"";$("caddress").value=account.address||"";
+function imgs(p){return String(p.img||"").split(",").map(s=>s.trim()).filter(Boolean).slice(0,3)}
+function applySettings(){WA=settings.wa||WA;
+if(settings.shop1){$("shop1").innerText=settings.shop1;$("shop2").innerText=settings.shop2;$("shopUrdu").innerText=settings.shopUrdu;$("cities").innerText=settings.cities;$("announce").innerText=settings.announce||""}
+$("announce").classList.toggle("hide",settings.vAnnounce===false);$("cats").classList.toggle("hide",settings.vCats===false);
+$("popularBox").classList.toggle("hide",settings.vPopular===false);$("trustBox").classList.toggle("hide",settings.vTrust===false);
+$("paymentBox").classList.toggle("hide",settings.vPayment===false);$("waBox").classList.toggle("hide",settings.vWA===false);
+$("sellerBox").classList.toggle("hide",settings.vSeller===false);
+$("payment").innerHTML=`<p><b>JazzCash:</b> ${settings.jcName||""} ${settings.jcNo||"03407004252"}</p><p><b>Easypaisa:</b> ${settings.epName||""} ${settings.epNo||""}</p><p><b>Meezan Bank:</b> ${settings.mzName||""}<br>${settings.mzIban||""}</p><p><b>Delivery:</b> ${!settings.delivery?"Free":"Rs."+settings.delivery}</p><p><b>Cash on Delivery:</b> ${settings.cod||"Yes"}</p>`;
+$("cats").innerHTML=`<div onclick="filterCat('All')"><div style="background:#ffe5d0">🛍️</div>All</div>`+categories.map(c=>`<div onclick="filterCat('${c.name}')"><div style="background:${c.color}">${c.icon}</div>${c.name}</div>`).join('');
+$("catList").innerHTML=`<div class="catrow" onclick="filterCat('All');openPage('homePage',0)"><div style="background:#ffe5d0">🛍️</div>All Products</div>`+categories.map(c=>`<div class="catrow" onclick="filterCat('${c.name}');openPage('homePage',0)"><div style="background:${c.color}">${c.icon}</div>${c.name}</div>`).join('');}
+function openPage(id,n){closeDetail();document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));$(id).classList.add("show");document.querySelectorAll(".bottom div").forEach((d,i)=>d.classList.toggle("active",i==n));window.scrollTo(0,0);if(id=="cartPage")showCart()}
+function clean(s){return String(s).replace(/'/g,"")}
+function card(p){return `<div class="card"><img src="${imgs(p)[0]||'https://via.placeholder.com/400'}" onclick="openDetail('${clean(p.name)}')"><div class="info"><b onclick="openDetail('${clean(p.name)}')">${p.name}</b><br><span class="price">Rs. ${(+p.price).toLocaleString()}</span><br><span class="free">${!settings.delivery?"Free Delivery":"Delivery Rs."+settings.delivery}</span><button class="addcart" onclick="addCart('${clean(p.name)}')">+ Cart</button></div></div>`}
+function openDetail(name){let p=products.concat(popular).find(x=>clean(x.name)==name);if(!p)return;
+let list=imgs(p);$("dImg").src=list[0]||"";
+$("dThumbs").innerHTML=list.length>1?list.map((s,i)=>`<img src="${s}" class="${i==0?'on':''}" onclick="document.getElementById('dImg').src='${s}';document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('on'));this.classList.add('on')">`).join(''):"";
+$("dName").innerText=p.name;$("dPrice").innerText="Rs. "+(+p.price).toLocaleString();
+$("dDelivery").innerText=!settings.delivery?"Free Delivery":"Delivery Rs."+settings.delivery;
+$("dCat").innerText=p.category||"";
+$("dDesc").innerText=p.desc||p.description||"Mazeed maloomat ke liye WhatsApp par rabta karen. Cash on Delivery available hai.";
+$("dCart").onclick=()=>addCart(clean(p.name));
+$("dOrder").onclick=()=>order(clean(p.name),p.price,p.wa||"");
+$("detailPage").classList.remove("hide");$("detailPage").scrollTop=0}
+function closeDetail(){$("detailPage").classList.add("hide")}
+function show(l=products){$("products").innerHTML=l.length?l.map(card).join(''):"<p style='padding:10px'>Is category me product nahi hai</p>";$("popular").innerHTML=popular.map(card).join('')}
+function filterCat(cat){$("prodTitle").innerText=cat=="All"?"Products":cat;show(cat=="All"?products:products.filter(p=>p.category==cat))}
+function searchP(){openPage('homePage',0);show(products.filter(p=>String(p.name).toLowerCase().includes($("q").value.toLowerCase())))}
+function addCart(name){let p=products.concat(popular).find(x=>clean(x.name)==name);let f=cart.find(x=>x.name==p.name);if(f)f.qty++;else cart.push({name:p.name,price:p.price,img:imgs(p)[0],qty:1});saveCart();alert("✅ Cart me add ho gaya")}
+function saveCart(){localStorage.setItem("cart",JSON.stringify(cart));$("cartCount").innerText=cart.length?"("+cart.reduce((s,x)=>s+x.qty,0)+")":""}
+function showCart(){$("cartList").innerHTML=cart.length?cart.map((x,i)=>`<div class="cartitem"><img src="${x.img}"><div style="flex:1"><b>${x.name}</b><br>Rs.${x.price} x ${x.qty} = <b>Rs.${x.price*x.qty}</b></div><button onclick="qty(${i},-1)">-</button><b>${x.qty}</b><button onclick="qty(${i},1)">+</button></div>`).join(''):"<p>Cart khali hai</p>";$("cartTotal").innerText="Total: Rs."+cart.reduce((s,x)=>s+x.price*x.qty,0)}
+function qty(i,n){cart[i].qty+=n;if(cart[i].qty<1)cart.splice(i,1);saveCart();showCart()}
+function clearCart(){cart=[];saveCart();showCart()}
+function cartOrder(){if(!cart.length){alert("Cart khali hai");return}if(!$("cname").value||!$("cphone").value){alert("Pehle My Account me naam number likho");openPage('accountPage',3);return}let txt="Naya Order%0A"+cart.map(x=>`${x.name} x${x.qty} = Rs.${x.price*x.qty}`).join("%0A")+`%0ATotal: Rs.${cart.reduce((s,x)=>s+x.price*x.qty,0)}%0ACustomer: ${$("cname").value}%0APhone: ${$("cphone").value}%0AAddress: ${$("caddress").value}`;window.open(`https://wa.me/${WA}?text=${txt}`)}
+function saveAccount(){localStorage.setItem("account",JSON.stringify({name:$("cname").value,phone:$("cphone").value,address:$("caddress").value}));alert("✅ Account save ho gaya")}
+function order(n,p,w){if(p&&(!$("cname").value||!$("cphone").value)){alert("Pehle My Account me naam number likho");openPage('accountPage',3);return}window.open(`https://wa.me/${w||WA}?text=Naya Order%0AProduct: ${n}%0APrice: Rs.${p}%0ACustomer: ${$("cname").value}%0APhone: ${$("cphone").value}%0AAddress: ${$("caddress").value}`)}
+function seller(){window.open(`https://wa.me/${WA}?text=Seller Request%0ANaam:${$("sname").value}%0AProduct:${$("sproduct").value}%0APrice:${$("sprice").value}%0ANumber:${$("sphone").value}`)}
+applySettings();saveCart();
+fetch(API).then(r=>r.json()).then(d=>{products=(d.products||[]).reverse();popular=products.slice(0,3);
+if(d.settings&&Object.keys(d.settings).length)settings=d.settings;
+if(d.categories&&d.categories.length)categories=d.categories;
+applySettings();show();}).catch(()=>{$("products").innerHTML="<p style='padding:10px'>Product load nahi hue, page refresh karo</p>"});
+</script></body></html>
