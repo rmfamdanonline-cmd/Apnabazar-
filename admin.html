@@ -6,7 +6,7 @@ body{font-family:Arial;background:#f5f5f5;margin:0;padding:12px}
 .box{background:#fff;max-width:520px;margin:14px auto;padding:18px;border-radius:14px}
 h2{color:#ff5a00;cursor:pointer;margin:0}input,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
 button{width:100%;padding:13px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:bold;margin-top:7px}
-.green{background:#0aa64a}.orange{background:#ff5a00}.red{background:red}.blue{background:#2563eb}
+.green{background:#0aa64a}.orange{background:#ff5a00}.red{background:red}.blue{background:#2563eb}.gold{background:#ffb300;color:#000}
 .item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
 .item img{width:55px;height:55px;object-fit:cover;border-radius:8px}
 .icon{width:50px;height:50px;border-radius:50%;font-size:26px;line-height:50px;text-align:center}
@@ -15,35 +15,62 @@ button{width:100%;padding:13px;border:0;border-radius:8px;background:#111;color:
 .body{display:none;margin-top:12px}.open{display:block}
 .check{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #eee;font-weight:bold}
 .check input{width:24px;height:24px}
+.linkBox{background:#f7f7f7;border:1px solid #eee;border-radius:12px;padding:14px;margin:10px 0}
+.linkBox small{color:#666;word-break:break-all}
+.row{display:flex;gap:8px}.row button{flex:1}
+.code{font-size:34px;font-weight:bold;text-align:center;background:#fff8e1;padding:18px;border-radius:14px;margin-top:8px}
 </style></head><body>
 <div class="box" id="loginBox"><h2 style="text-align:center">🔐 Admin Login</h2>
 <input id="pass" type="password" placeholder="Admin Password">
 <button onclick="login()">Login Karo</button></div>
 <div id="panel">
-<div class="box"><h2 onclick="toggle('bShow')">👁️ Show / Hide Settings ▼</h2><div class="body open" id="bShow">
+
+<div class="box"><h2 onclick="toggle('bLink')">🔗 User Page Ke Link ▼</h2><div class="body open" id="bLink">
+<div id="linkList"></div>
+<h3>✏️ Link Badlo</h3>
+<label>Store User Page</label><input id="lStore">
+<label>Anmol Pay App</label><input id="lApp">
+<label>User Wallet</label><input id="lWallet">
+<label>Website Builder</label><input id="lBuilder">
+<label>Game Page</label><input id="lGame">
+<button class="gold" onclick="saveLinks()">💾 Link Save Karo</button>
+</div></div>
+
+<div class="box"><h2 onclick="toggle('bCoin')">🪙 User Ko Coin Do ▼</h2><div class="body open" id="bCoin">
+<input id="coinUser" placeholder="User ka naam">
+<input id="coinAmount" type="number" placeholder="Kitnay Coin dene hain? 1000">
+<button class="gold" onclick="makeCoinCode()">🎟️ Coin Code Banao</button>
+<div class="code" id="coinCode">----</div>
+<button class="green" onclick="sendCoinCode()">📲 WhatsApp Par Code Bhejo</button>
+</div></div>
+
+<div class="box"><h2 onclick="toggle('bTask')">🎯 Task Banao ▼</h2><div class="body open" id="bTask">
+<input id="taskName" placeholder="Task ka naam, misal: Video Dekho">
+<input id="taskCoin" type="number" placeholder="Kitnay Coin milenge? 50">
+<input id="taskLink" placeholder="Task ka link, misal YouTube ka link">
+<button class="green" onclick="addTask()">✅ Task Add Karo</button>
+<h3>Mere Task</h3><div id="taskList"></div>
+</div></div>
+
+<div class="box"><h2 onclick="toggle('bShow')">👁️ Show / Hide Settings ▼</h2><div class="body" id="bShow">
 <div class="check"><span>Announcement</span><input type="checkbox" id="vAnnounce"></div>
 <div class="check"><span>Categories</span><input type="checkbox" id="vCats"></div>
 <div class="check"><span>Popular Products</span><input type="checkbox" id="vPopular"></div>
 <div class="check"><span>Trust Wala Hisa</span><input type="checkbox" id="vTrust"></div>
-<div class="check"><span>Payment Method</span><input type="checkbox" id="vPayment"></div>
 <div class="check"><span>WhatsApp Button</span><input type="checkbox" id="vWA"></div>
 <div class="check"><span>Seller Request</span><input type="checkbox" id="vSeller"></div>
 <button class="orange" onclick="saveSettings(this)">💾 Show/Hide Save Karo</button></div></div>
+
 <div class="box"><h2 onclick="toggle('bShop')">🏪 Shop Settings ▼</h2><div class="body" id="bShop">
 <label>Shop Name Pehli Line</label><input id="shop1">
 <label>Shop Name Dusri Line</label><input id="shop2">
 <label>Urdu Name</label><input id="shopUrdu">
 <label>Announcement</label><input id="announce">
 <label>Deliver To Cities</label><input id="cities">
-<button class="orange" onclick="saveSettings(this)">💾 Shop Save Karo</button></div></div>
-<div class="box"><h2 onclick="toggle('bPay')">💳 Payment Settings ▼</h2><div class="body" id="bPay">
 <label>Admin WhatsApp</label><input id="wa">
-<label>JazzCash Naam</label><input id="jcName"><label>JazzCash Number</label><input id="jcNo">
-<label>Easypaisa Naam</label><input id="epName"><label>Easypaisa Number</label><input id="epNo">
-<label>Meezan Title</label><input id="mzName"><label>Meezan IBAN</label><input id="mzIban">
 <label>Delivery Charges (0 = Free)</label><input id="delivery" type="number">
-<label>Cash on Delivery</label><select id="cod"><option>Yes</option><option>No</option></select>
-<button class="orange" onclick="saveSettings(this)">💾 Payment Save Karo</button></div></div>
+<button class="orange" onclick="saveSettings(this)">💾 Shop Save Karo</button></div></div>
+
 <div class="box"><h2 onclick="toggle('bCat')">📂 Categories ▼</h2><div class="body" id="bCat">
 <h3 id="catTitle">Nayi Category Add Karo</h3>
 <input id="catName" placeholder="Category Naam - Shoes">
@@ -52,6 +79,7 @@ button{width:100%;padding:13px;border:0;border-radius:8px;background:#111;color:
 <button class="green" id="catBtn" onclick="saveCategory()">✅ Category Add Karo</button>
 <button id="catCancel" style="display:none;background:#666" onclick="cancelCat()">Cancel</button>
 <div id="catList"></div></div></div>
+
 <div class="box"><h2 onclick="toggle('bProd')">➕ Product Add / Edit ▼</h2><div class="body open" id="bProd">
 <h3 id="formTitle">Product Add Karo</h3>
 <input id="pName" placeholder="Product Naam">
@@ -62,6 +90,7 @@ button{width:100%;padding:13px;border:0;border-radius:8px;background:#111;color:
 <label>Is Product ka WhatsApp</label><input id="pWa" placeholder="923xxxxxxxxx - khali = Admin">
 <button class="green" id="saveBtn" onclick="saveProduct()">✅ Product Add Karo</button>
 <button id="cancelBtn" style="display:none;background:#666" onclick="cancelEdit()">Cancel Edit</button></div></div>
+
 <div class="box"><h2 onclick="toggle('bList')">📦 Meri Products ▼</h2><div class="body open" id="bList">
 <div id="list">Load ho rahi hain...</div>
 <button class="blue" onclick="location.href='index.html'">👁️ User Page Dekho</button>
@@ -71,21 +100,44 @@ button{width:100%;padding:13px;border:0;border-radius:8px;background:#111;color:
 const API="https://script.google.com/macros/s/AKfycbz6ZPIfkfhaUyXTpkuJUTgULPfp8iL8BS0Yrkdw0qiF0L1i0inz_tos2aSwyV2PvuAO/exec";
 const $=id=>document.getElementById(id);
 let PASS="Rashid786#",editIndex=-1,editCat=-1,oldName="";
-let settings={shop1:"Apna Bazar",shop2:"Apna Karobar",shopUrdu:"اپنا بازار اپنا کاروبار",announce:"Pure Pakistan me delivery",cities:"Karachi, Lahore, Islamabad",wa:"923407004252",jcName:"",jcNo:"03407004252",epName:"",epNo:"",mzName:"",mzIban:"",delivery:0,cod:"Yes",vAnnounce:true,vCats:true,vPopular:true,vTrust:true,vPayment:true,vWA:true,vSeller:true};
+let lastCode="",lastCoin=0;
+let tasks=JSON.parse(localStorage.getItem("adminTasks")||"[]");
+let links=Object.assign({store:"index.html",app:"app.html",wallet:"wallet.html",builder:"builder.html",game:"game.html"},JSON.parse(localStorage.getItem("adminLinks")||"{}"));
+const pages=[{key:"store",name:"🛒 Store User Page"},{key:"app",name:"💰 Anmol Pay App"},{key:"wallet",name:"🪙 User Wallet"},{key:"builder",name:"🌐 Website Builder"},{key:"game",name:"🎮 Game Page"}];
+let settings={shop1:"Apna Bazar",shop2:"Apna Karobar",shopUrdu:"اپنا بازار اپنا کاروبار",announce:"Pure Pakistan me delivery",cities:"Karachi, Lahore, Islamabad",wa:"923407004252",delivery:0,vAnnounce:true,vCats:true,vPopular:true,vTrust:true,vWA:true,vSeller:true};
 let categories=[{name:"Fashion",icon:"👜",color:"#ffe5d0"},{name:"Men's Wear",icon:"👕",color:"#dbeafe"},{name:"Women's Wear",icon:"👗",color:"#ffe0ec"},{name:"Mobiles",icon:"📱",color:"#dbeafe"},{name:"Electronics",icon:"🎧",color:"#eadcff"},{name:"Home",icon:"🏠",color:"#dcf5e3"},{name:"Beauty",icon:"💄",color:"#ffe0e0"},{name:"Kids",icon:"🍼",color:"#d9f3f3"}];
 let products=[];
 function toggle(id){$(id).classList.toggle("open")}
 function send(data){return fetch(API,{method:"POST",body:JSON.stringify(data)})}
 async function login(){if($("pass").value!==PASS){alert("❌ Galat Password");return}
-$("loginBox").style.display="none";$("panel").style.display="block";loadSettings();showCats();
+$("loginBox").style.display="none";$("panel").style.display="block";loadSettings();showCats();showLinks();showTasks();
 let d=await (await fetch(API)).json();products=(d.products||[]).reverse();
 if(d.settings&&Object.keys(d.settings).length)settings=Object.assign(settings,d.settings);
 if(d.categories&&d.categories.length)categories=d.categories;
 loadSettings();showCats();showList();}
 function loadProducts(){fetch(API).then(r=>r.json()).then(d=>{products=(d.products||[]).reverse();showList()})}
-function loadSettings(){$("shop1").value=settings.shop1||"";$("shop2").value=settings.shop2||"";$("shopUrdu").value=settings.shopUrdu||"";$("announce").value=settings.announce||"";$("cities").value=settings.cities||"";$("wa").value=settings.wa||"";$("jcName").value=settings.jcName||"";$("jcNo").value=settings.jcNo||"";$("epName").value=settings.epName||"";$("epNo").value=settings.epNo||"";$("mzName").value=settings.mzName||"";$("mzIban").value=settings.mzIban||"";$("delivery").value=settings.delivery||0;$("cod").value=settings.cod||"Yes";
-$("vAnnounce").checked=settings.vAnnounce!==false;$("vCats").checked=settings.vCats!==false;$("vPopular").checked=settings.vPopular!==false;$("vTrust").checked=settings.vTrust!==false;$("vPayment").checked=settings.vPayment!==false;$("vWA").checked=settings.vWA!==false;$("vSeller").checked=settings.vSeller!==false}
-async function saveSettings(btn){settings={shop1:$("shop1").value,shop2:$("shop2").value,shopUrdu:$("shopUrdu").value,announce:$("announce").value,cities:$("cities").value,wa:$("wa").value,jcName:$("jcName").value,jcNo:$("jcNo").value,epName:$("epName").value,epNo:$("epNo").value,mzName:$("mzName").value,mzIban:$("mzIban").value,delivery:+$("delivery").value,cod:$("cod").value,vAnnounce:$("vAnnounce").checked,vCats:$("vCats").checked,vPopular:$("vPopular").checked,vTrust:$("vTrust").checked,vPayment:$("vPayment").checked,vWA:$("vWA").checked,vSeller:$("vSeller").checked};
+function fullLink(link){if(link.startsWith("http"))return link;return location.href.replace(/[^/]*$/,"")+link}
+function showLinks(){$("linkList").innerHTML=pages.map(p=>`<div class="linkBox"><b>${p.name}</b><br><small>${fullLink(links[p.key])}</small><div class="row"><button class="green" onclick="window.open('${links[p.key]}','_blank')">👁️ Kholo</button><button class="blue" onclick="copyLink('${p.key}')">📋 Copy</button></div></div>`).join("");
+$("lStore").value=links.store;$("lApp").value=links.app;$("lWallet").value=links.wallet;$("lBuilder").value=links.builder;$("lGame").value=links.game}
+function copyLink(key){navigator.clipboard.writeText(fullLink(links[key]));alert("✅ Link copy ho gaya")}
+function saveLinks(){links={store:$("lStore").value.trim()||"index.html",app:$("lApp").value.trim()||"app.html",wallet:$("lWallet").value.trim()||"wallet.html",builder:$("lBuilder").value.trim()||"builder.html",game:$("lGame").value.trim()||"game.html"};
+localStorage.setItem("adminLinks",JSON.stringify(links));showLinks();alert("✅ Link save ho gaye")}
+function makeCoinCode(){lastCoin=+$("coinAmount").value;if(!lastCoin)return alert("Coin likho");
+lastCode=lastCoin+"-"+((lastCoin*7+1234)%9000+1000);$("coinCode").innerText=lastCode}
+function sendCoinCode(){if(!lastCode)return alert("Pehle code banao");let name=$("coinUser").value||"User";
+window.open("https://wa.me/?text="+encodeURIComponent("Salaam "+name+"! 🎉 Tumharay "+lastCoin+" Anmol Coin tayyar hain\nApp me ye code lagao: "+lastCode))}
+function showTasks(){$("taskList").innerHTML=tasks.length?tasks.map((t,i)=>`<div class="item"><div><b>🎯 ${t.name}</b><br>🪙 ${t.coin} Coin<br><small>${t.link||"Link nahi hai"}</small></div><button class="blue" onclick="sendTask(${i})">Bhejo</button><button class="red" onclick="delTask(${i})">Delete</button></div>`).join(""):"Abhi koi task nahi hai"}
+function addTask(){let name=$("taskName").value.trim(),coin=+$("taskCoin").value;if(!name||!coin)return alert("Task ka naam aur Coin likho");
+tasks.unshift({name:name,coin:coin,link:$("taskLink").value.trim()});localStorage.setItem("adminTasks",JSON.stringify(tasks));
+$("taskName").value="";$("taskCoin").value="";$("taskLink").value="";showTasks();alert("✅ Task add ho gaya: "+name)}
+function delTask(i){if(!confirm("Task delete kar dun?"))return;tasks.splice(i,1);localStorage.setItem("adminTasks",JSON.stringify(tasks));showTasks()}
+function sendTask(i){let t=tasks[i];let code=t.coin+"-"+((t.coin*7+1234)%9000+1000);
+let msg="🎯 Naya Task: "+t.name+"\n🪙 Milenge: "+t.coin+" Coin";if(t.link)msg+="\n🔗 Link: "+t.link;
+msg+="\n\nTask pora karke screenshot bhejo, phir ye code app me lagana: "+code;
+window.open("https://wa.me/?text="+encodeURIComponent(msg))}
+function loadSettings(){$("shop1").value=settings.shop1||"";$("shop2").value=settings.shop2||"";$("shopUrdu").value=settings.shopUrdu||"";$("announce").value=settings.announce||"";$("cities").value=settings.cities||"";$("wa").value=settings.wa||"";$("delivery").value=settings.delivery||0;
+$("vAnnounce").checked=settings.vAnnounce!==false;$("vCats").checked=settings.vCats!==false;$("vPopular").checked=settings.vPopular!==false;$("vTrust").checked=settings.vTrust!==false;$("vWA").checked=settings.vWA!==false;$("vSeller").checked=settings.vSeller!==false}
+async function saveSettings(btn){settings={shop1:$("shop1").value,shop2:$("shop2").value,shopUrdu:$("shopUrdu").value,announce:$("announce").value,cities:$("cities").value,wa:$("wa").value,delivery:+$("delivery").value,vAnnounce:$("vAnnounce").checked,vCats:$("vCats").checked,vPopular:$("vPopular").checked,vTrust:$("vTrust").checked,vWA:$("vWA").checked,vSeller:$("vSeller").checked};
 let old=btn.innerText;btn.innerText="Save ho raha hai...";await send({action:"settings",settings:settings});btn.innerText=old;alert("✅ Sheet me save ho gaya! Sab ko nazar aayega");}
 async function saveCats(){showCats();await send({action:"categories",categories:categories})}
 async function saveCategory(){if(!$("catName").value){alert("Category naam likho");return}let c={name:$("catName").value,icon:$("catIcon").value,color:$("catColor").value};if(editCat>=0)categories[editCat]=c;else categories.push(c);cancelCat();await saveCats();alert("✅ Category Sheet me save ho gayi")}
@@ -94,8 +146,8 @@ function cancelCat(){editCat=-1;$("catName").value="";$("catTitle").innerText="N
 async function delCat(i){if(confirm("Delete kar dun?")){categories.splice(i,1);await saveCats();alert("✅ Delete ho gayi")}}
 function showCats(){$("catList").innerHTML=categories.map((c,i)=>`<div class="item"><div class="icon" style="background:${c.color}">${c.icon}</div><div><b>${c.name}</b></div><button class="blue" onclick="editCategory(${i})">Edit</button><button class="red" onclick="delCat(${i})">Delete</button></div>`).join('');$("pCategory").innerHTML=categories.map(c=>`<option>${c.name}</option>`).join('')}
 async function saveProduct(){let n=$("pName").value.trim(),pr=$("pPrice").value;if(!n||!pr){alert("Naam aur Price likho");return}
-let links=$("pImg").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,3).join(",");
-let p={action:"add",name:n,price:+pr,category:$("pCategory").value,wa:$("pWa").value.trim(),img:links||"https://via.placeholder.com/400"};
+let links2=$("pImg").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,3).join(",");
+let p={action:"add",name:n,price:+pr,category:$("pCategory").value,wa:$("pWa").value.trim(),img:links2||"https://via.placeholder.com/400"};
 $("saveBtn").innerText="Save ho raha hai...";if(editIndex>=0)await send({action:"delete",name:oldName});await send(p);
 alert(editIndex>=0?"✅ Product edit ho gayi":"✅ Product Sheet me add ho gayi: "+n);cancelEdit();loadProducts()}
 function editP(i){editIndex=i;let p=products[i];oldName=p.name;$("pName").value=p.name;$("pPrice").value=p.price;$("pImg").value=p.img;$("pCategory").value=p.category;$("pWa").value=p.wa||"";$("formTitle").innerText="Product Edit Karo";$("saveBtn").innerText="💾 Edit Save Karo";$("cancelBtn").style.display="block";$("bProd").classList.add("open");window.scrollTo(0,0)}
