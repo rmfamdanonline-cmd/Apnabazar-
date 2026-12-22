@@ -58,12 +58,10 @@ header{background:linear-gradient(100deg,#ff5a00,#e65c00 35%,#0a7a42);color:#fff
 <div class="cats" id="cats"></div>
 <div class="head"><b id="prodTitle">Products</b><a onclick="filterCat('All')">View All ›</a></div>
 <div class="grid4" id="products"><p style="padding:10px">Product load ho rahe hain...</p></div>
-<div id="trustBox" class="trust"><div>🚚<br><b>Fast Delivery</b></div><div>🛡️<br><b>100% Original</b></div><div>💵<br><b>Cash on Delivery</b></div><div>🎧<br><b>WhatsApp Support</b></div></div>
+<div id="trustBox" class="trust"><div>🚚<br><b>Fast Delivery</b></div><div>🛡️<br><b>100% Original</b></div><div>🛒<br><b>Easy Order</b></div><div>🎧<br><b>WhatsApp Support</b></div></div>
 <div id="popularBox"><div class="head"><b>Popular Products</b></div><div class="grid3" id="popular"></div></div>
 <div class="wa" id="waBox" onclick="order('General Order',0,'')"><span>💬 Order on WhatsApp<small>Fast & Easy Ordering</small></span><span>›</span></div>
-<div class="box" id="sellerBox"><h3>Seller Request</h3>
-<input id="sname" placeholder="Seller Naam"><input id="sproduct" placeholder="Product"><input id="sprice" placeholder="Price"><input id="sphone" placeholder="WhatsApp Number">
-<button class="btn" onclick="seller()">WhatsApp Par Request Bhejo</button></div></div>
+</div>
 <div class="page" id="catPage"><div class="head"><b>▦ Saari Categories</b></div><div id="catList"></div></div>
 <div class="page" id="cartPage"><div class="box"><h3>🛒 Mera Cart</h3><div id="cartList"></div><h3 id="cartTotal"></h3>
 <button class="btn" onclick="cartOrder()">💬 WhatsApp Par Order Karo</button>
@@ -81,7 +79,7 @@ header{background:linear-gradient(100deg,#ff5a00,#e65c00 35%,#0a7a42);color:#fff
 <div class="dprice" id="dPrice"></div>
 <p><span class="free" id="dDelivery"></span> <span class="free" id="dCat"></span></p>
 <p id="dDesc" style="line-height:1.6;color:#333"></p>
-<p>💵 Cash on Delivery &nbsp; 🚚 Fast Delivery</p>
+<p>🚚 Fast Delivery &nbsp; 💬 WhatsApp Support</p>
 <button class="btn orange" id="dCart">🛒 Cart Me Dalo</button>
 <button class="btn" id="dOrder">💬 WhatsApp Par Order Karo</button>
 </div></div>
@@ -105,7 +103,6 @@ if(settings.shop1){$("shop1").innerText=settings.shop1;$("shop2").innerText=sett
 $("announce").classList.toggle("hide",settings.vAnnounce===false);$("cats").classList.toggle("hide",settings.vCats===false);
 $("popularBox").classList.toggle("hide",settings.vPopular===false);$("trustBox").classList.toggle("hide",settings.vTrust===false);
 $("waBox").classList.toggle("hide",settings.vWA===false);
-$("sellerBox").classList.toggle("hide",settings.vSeller===false);
 $("cats").innerHTML=`<div onclick="filterCat('All')"><div style="background:#ffe5d0">🛍️</div>All</div>`+categories.map(c=>`<div onclick="filterCat('${c.name}')"><div style="background:${c.color}">${c.icon}</div>${c.name}</div>`).join('');
 $("catList").innerHTML=`<div class="catrow" onclick="filterCat('All');openPage('homePage',0)"><div style="background:#ffe5d0">🛍️</div>All Products</div>`+categories.map(c=>`<div class="catrow" onclick="filterCat('${c.name}');openPage('homePage',0)"><div style="background:${c.color}">${c.icon}</div>${c.name}</div>`).join('');}
 function openPage(id,n){closeDetail();document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));$(id).classList.add("show");document.querySelectorAll(".bottom div").forEach((d,i)=>d.classList.toggle("active",i==n));window.scrollTo(0,0);if(id=="cartPage")showCart()}
@@ -117,7 +114,7 @@ $("dThumbs").innerHTML=list.length>1?list.map((s,i)=>`<img src="${s}" class="${i
 $("dName").innerText=p.name;$("dPrice").innerText="Rs. "+(+p.price).toLocaleString();
 $("dDelivery").innerText=!settings.delivery?"Free Delivery":"Delivery Rs."+settings.delivery;
 $("dCat").innerText=p.category||"";
-$("dDesc").innerText=p.desc||p.description||"Mazeed maloomat ke liye WhatsApp par rabta karen. Cash on Delivery available hai.";
+$("dDesc").innerText=p.desc||p.description||"Mazeed maloomat ke liye WhatsApp par rabta karen.";
 $("dCart").onclick=()=>addCart(clean(p.name));
 $("dOrder").onclick=()=>order(clean(p.name),p.price,p.wa||"");
 $("detailPage").classList.remove("hide");$("detailPage").scrollTop=0}
@@ -133,7 +130,6 @@ function clearCart(){cart=[];saveCart();showCart()}
 function cartOrder(){if(!cart.length){alert("Cart khali hai");return}if(!$("cname").value||!$("cphone").value){alert("Pehle My Account me naam number likho");openPage('accountPage',3);return}let txt="Naya Order%0A"+cart.map(x=>`${x.name} x${x.qty} = Rs.${x.price*x.qty}`).join("%0A")+`%0ATotal: Rs.${cart.reduce((s,x)=>s+x.price*x.qty,0)}%0ACustomer: ${$("cname").value}%0APhone: ${$("cphone").value}%0AAddress: ${$("caddress").value}`;window.open(`https://wa.me/${WA}?text=${txt}`)}
 function saveAccount(){localStorage.setItem("account",JSON.stringify({name:$("cname").value,phone:$("cphone").value,address:$("caddress").value}));alert("✅ Account save ho gaya")}
 function order(n,p,w){if(p&&(!$("cname").value||!$("cphone").value)){alert("Pehle My Account me naam number likho");openPage('accountPage',3);return}window.open(`https://wa.me/${w||WA}?text=Naya Order%0AProduct: ${n}%0APrice: Rs.${p}%0ACustomer: ${$("cname").value}%0APhone: ${$("cphone").value}%0AAddress: ${$("caddress").value}`)}
-function seller(){window.open(`https://wa.me/${WA}?text=Seller Request%0ANaam:${$("sname").value}%0AProduct:${$("sproduct").value}%0APrice:${$("sprice").value}%0ANumber:${$("sphone").value}`)}
 applySettings();saveCart();
 fetch(API).then(r=>r.json()).then(d=>{products=(d.products||[]).reverse();popular=products.slice(0,3);
 if(d.settings&&Object.keys(d.settings).length)settings=d.settings;
