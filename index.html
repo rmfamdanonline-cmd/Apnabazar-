@@ -60,7 +60,6 @@ header{background:linear-gradient(100deg,#ff5a00,#e65c00 35%,#0a7a42);color:#fff
 <div class="grid4" id="products"><p style="padding:10px">Product load ho rahe hain...</p></div>
 <div id="trustBox" class="trust"><div>🚚<br><b>Fast Delivery</b></div><div>🛡️<br><b>100% Original</b></div><div>💵<br><b>Cash on Delivery</b></div><div>🎧<br><b>WhatsApp Support</b></div></div>
 <div id="popularBox"><div class="head"><b>Popular Products</b></div><div class="grid3" id="popular"></div></div>
-<div class="box" id="paymentBox"><h3>💳 Payment Method</h3><div id="payment"></div></div>
 <div class="wa" id="waBox" onclick="order('General Order',0,'')"><span>💬 Order on WhatsApp<small>Fast & Easy Ordering</small></span><span>›</span></div>
 <div class="box" id="sellerBox"><h3>Seller Request</h3>
 <input id="sname" placeholder="Seller Naam"><input id="sproduct" placeholder="Product"><input id="sprice" placeholder="Price"><input id="sphone" placeholder="WhatsApp Number">
@@ -105,9 +104,8 @@ function applySettings(){WA=settings.wa||WA;
 if(settings.shop1){$("shop1").innerText=settings.shop1;$("shop2").innerText=settings.shop2;$("shopUrdu").innerText=settings.shopUrdu;$("cities").innerText=settings.cities;$("announce").innerText=settings.announce||""}
 $("announce").classList.toggle("hide",settings.vAnnounce===false);$("cats").classList.toggle("hide",settings.vCats===false);
 $("popularBox").classList.toggle("hide",settings.vPopular===false);$("trustBox").classList.toggle("hide",settings.vTrust===false);
-$("paymentBox").classList.toggle("hide",settings.vPayment===false);$("waBox").classList.toggle("hide",settings.vWA===false);
+$("waBox").classList.toggle("hide",settings.vWA===false);
 $("sellerBox").classList.toggle("hide",settings.vSeller===false);
-$("payment").innerHTML=`<p><b>JazzCash:</b> ${settings.jcName||""} ${settings.jcNo||"03407004252"}</p><p><b>Easypaisa:</b> ${settings.epName||""} ${settings.epNo||""}</p><p><b>Meezan Bank:</b> ${settings.mzName||""}<br>${settings.mzIban||""}</p><p><b>Delivery:</b> ${!settings.delivery?"Free":"Rs."+settings.delivery}</p><p><b>Cash on Delivery:</b> ${settings.cod||"Yes"}</p>`;
 $("cats").innerHTML=`<div onclick="filterCat('All')"><div style="background:#ffe5d0">🛍️</div>All</div>`+categories.map(c=>`<div onclick="filterCat('${c.name}')"><div style="background:${c.color}">${c.icon}</div>${c.name}</div>`).join('');
 $("catList").innerHTML=`<div class="catrow" onclick="filterCat('All');openPage('homePage',0)"><div style="background:#ffe5d0">🛍️</div>All Products</div>`+categories.map(c=>`<div class="catrow" onclick="filterCat('${c.name}');openPage('homePage',0)"><div style="background:${c.color}">${c.icon}</div>${c.name}</div>`).join('');}
 function openPage(id,n){closeDetail();document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));$(id).classList.add("show");document.querySelectorAll(".bottom div").forEach((d,i)=>d.classList.toggle("active",i==n));window.scrollTo(0,0);if(id=="cartPage")showCart()}
